@@ -54,7 +54,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-env>=1.8.0",
     "ruff>=0.17.1",
-    "ty>=0.0.89",
+    "ty>=1.2.0",
 ]
 
 [tool.ruff]
