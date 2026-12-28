@@ -42,15 +42,20 @@ run = "uv run pytest --cov --cov-report=xml --cov-report=term"
 [tasks.audit]
 # Audits the exact locked set (all extras + dev group) exported from uv.lock, via
 # `uvx`, so the audit needs no project sync (no multi-GB torch install) and a
-# dev-only tool cannot mask or add findings. No advisory is ignored; adding an
-# `--ignore-vuln` needs a rationale and a review-by date next to it.
+# dev-only tool cannot mask or add findings. Any `--ignore-vuln` needs a
+# rationale and a review-by date next to it:
+# - CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, pillow 13.0.0): ImageMath integer
+#   divide/modulo SIGFPE. Neither first-party code nor any installed dependency
+#   calls PIL.ImageMath, and no patched Pillow release is on PyPI yet (upstream
+#   fix merged in python-pillow/Pillow#10641). Review-by: 2027-01-31 (or drop as
+#   soon as Pillow >13.0.0 ships).
 description = "pip-audit of the locked dependency set (PyPI advisory DB)."
 run = """
 set -e
 req="$(mktemp)"
 trap 'rm -f "$req"' EXIT
 uv export --frozen --all-extras --no-emit-project --format requirements-txt -o "$req" >/dev/null
-uvx --from "pip-audit>=2.10.1,<3" pip-audit --strict --disable-pip --no-deps -r "$req"
+uvx --from "pip-audit>=2.10.1,<3" pip-audit --strict --disable-pip --no-deps --ignore-vuln CVE-2026-137940 -r "$req"
 """
 
 [tasks."check:static"]
