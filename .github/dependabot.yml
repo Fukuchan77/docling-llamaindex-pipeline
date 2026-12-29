@@ -8,6 +8,8 @@ updates:
       interval: monthly
       time: "06:13"
       timezone: "Etc/UTC"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 3
     labels: ["dependencies", "python"]
     commit-message:
@@ -30,6 +32,8 @@ updates:
       interval: monthly
       time: "06:23"
       timezone: "Etc/UTC"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 3
     labels: ["dependencies", "github-actions"]
     commit-message:
